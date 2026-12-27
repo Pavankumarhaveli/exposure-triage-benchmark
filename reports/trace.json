@@ -1,0 +1,123 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "commit": "e6d55ffb6d5421f89c8381bb61d15826968e9ca4",
+  "run": "52097585808",
+  "python": "3.12.16",
+  "packages": {
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.7.0"
+  },
+  "observations": {
+    "A/11:00/CA01 CA02 CA03": {
+      "fingerprint": "5710dad758a3379ec5d96c526aa296248acb506a0c17e4ad7313ba84e81cb8cc",
+      "label": "clear",
+      "relative_weights": [
+        0.098506,
+        0.749867,
+        0.151626
+      ]
+    },
+    "A/11:00/CA04": {
+      "fingerprint": "4c80193eb8de61e169a3fc7b76cef8a443b9b4a13670971a44a8689778325546",
+      "label": "clear",
+      "relative_weights": [
+        0.058958,
+        0.82648,
+        0.114562
+      ]
+    },
+    "A/11:06/CA01 CA02 CA03": {
+      "fingerprint": "abfab7fe92b44b770ee83e20900ede88099af186f563a4cb3ba471fa420daf09",
+      "label": "clear",
+      "relative_weights": [
+        0.103763,
+        0.576102,
+        0.320135
+      ]
+    },
+    "A/11:06/CA05": {
+      "fingerprint": "eaf0acf19f4902ba76d52733b83beea1697d09d5941fe3b3b8292c5f5423dbe7",
+      "label": "exposed",
+      "relative_weights": [
+        0.834598,
+        0.003333,
+        0.162069
+      ]
+    },
+    "B/12:00/S": {
+      "fingerprint": "f4f845f89e81067c65a5a5525876c7cbcd024bc677779d823acecee86dd67b87",
+      "label": "unknown",
+      "relative_weights": [
+        0.30009,
+        0.083909,
+        0.616001
+      ]
+    },
+    "B/12:08/S": {
+      "fingerprint": "f11af8a20316438ffd10058fe3e0d1107d66ee97605e430ee486f3c0bd313ccf",
+      "label": "unknown",
+      "relative_weights": [
+        0.365315,
+        0.078444,
+        0.556242
+      ]
+    },
+    "C/13:00/X": {
+      "fingerprint": "9d6476951f8a5fc99148eecfa72a3407676b085dc779ca658ab069d96c0574b4",
+      "label": "exposed",
+      "relative_weights": [
+        0.940845,
+        0.025084,
+        0.034071
+      ]
+    },
+    "C/13:00/Y": {
+      "fingerprint": "334d46c3e7ab0615303a1751959d810c344a71282578ac2951a05c81f853e588",
+      "label": "exposed",
+      "relative_weights": [
+        0.738051,
+        0.034512,
+        0.227437
+      ]
+    },
+    "C/13:00/Z": {
+      "fingerprint": "a5a3cd6347f8f53c98a350d31e3499c5080bb2a3267dde2cd9eae58bcd1ce3fd",
+      "label": "exposed",
+      "relative_weights": [
+        0.818912,
+        0.036849,
+        0.14424
+      ]
+    },
+    "C/13:06/X": {
+      "fingerprint": "69d5a6d684acd59143ed7d73dd02f70ef66410e4c7264b0a5598492e6b2e795a",
+      "label": "exposed",
+      "relative_weights": [
+        0.614226,
+        0.181572,
+        0.204203
+      ]
+    },
+    "C/13:06/Y": {
+      "fingerprint": "9161c59c511302e87e52351902815ce4ccbcf4d98659f7e7fc7b6499543ae062",
+      "label": "exposed",
+      "relative_weights": [
+        0.764085,
+        0.03683,
+        0.199086
+      ]
+    },
+    "C/13:06/Z": {
+      "fingerprint": "b14e07a1768759e4e353754f12d71ad84070253b0c1e88f38946e1732ed7d08e",
+      "label": "exposed",
+      "relative_weights": [
+        0.712324,
+        0.053985,
+        0.233691
+      ]
+    }
+  }
+}
