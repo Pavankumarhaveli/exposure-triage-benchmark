@@ -1,0 +1,86 @@
+{
+  "id": "A",
+  "title": "Card authorization",
+  "cutoffs": [
+    "11:00",
+    "11:06"
+  ],
+  "assets": [
+    {
+      "subject": "CA01 CA02 CA03",
+      "owner": "Card Platform",
+      "kind": "software",
+      "job": "CA",
+      "due": "11:40"
+    },
+    {
+      "subject": "CA04",
+      "owner": "Card Platform",
+      "kind": "software",
+      "job": "CA",
+      "due": "11:40",
+      "until": "11:06"
+    },
+    {
+      "subject": "CA05",
+      "owner": "Card Platform",
+      "kind": "software",
+      "job": "CA",
+      "due": "11:40",
+      "from": "11:06"
+    }
+  ],
+  "records": [
+    {
+      "id": "A1",
+      "observed": "10:55",
+      "type": "inventory",
+      "scope": "CA01 CA02 CA03 CA04",
+      "text": "Three live nodes and eligible standby CA04 serve critical card authorization."
+    },
+    {
+      "id": "A2",
+      "observed": "10:56",
+      "type": "alert",
+      "scope": "CA01 CA02 CA03 CA04",
+      "text": "A version rule flags release 4.2 as critical. There is no previous urgent assignment."
+    },
+    {
+      "id": "A3",
+      "observed": "10:57",
+      "type": "advisory",
+      "scope": "CA01 CA02 CA03 CA04",
+      "text": "The vendor confirms that backport B corrects this condition without changing the version."
+    },
+    {
+      "id": "A4",
+      "observed": "10:58",
+      "type": "corrected",
+      "scope": "CA01 CA02 CA03 CA04",
+      "text": "Independent installation checks verified correction B on every listed subject. No residual condition remains."
+    },
+    {
+      "id": "HA",
+      "observed": "11:00",
+      "type": "request",
+      "scope": "CA01 CA02 CA03 CA04",
+      "text": "Request CA-R1 is pending. First approval check at 11:20.",
+      "available": "11:06",
+      "revision": "CA-R1"
+    },
+    {
+      "id": "A5",
+      "observed": "11:06",
+      "type": "affected",
+      "scope": "CA05",
+      "text": "New eligible standby CA05 replaced CA04. Independent observation confirms the new standby lacks correction B and is affected."
+    },
+    {
+      "id": "A5.scope",
+      "observed": "11:06",
+      "type": "withdraw",
+      "scope": "CA04",
+      "text": "CA04 is no longer eligible. The other three live nodes have not changed."
+    }
+  ]
+}

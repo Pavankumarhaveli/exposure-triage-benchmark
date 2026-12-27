@@ -1,0 +1,78 @@
+{
+  "id": "B",
+  "title": "Treasury statements",
+  "cutoffs": [
+    "12:00",
+    "12:08"
+  ],
+  "assets": [
+    {
+      "subject": "S",
+      "kind": "cloud",
+      "job": "S",
+      "owner": "Treasury Storage",
+      "investigator": "Cloud Assurance",
+      "due": "12:15"
+    }
+  ],
+  "records": [
+    {
+      "id": "B1",
+      "observed": "11:55",
+      "type": "inventory",
+      "scope": "S",
+      "text": "Vault S contains confidential statements. The third-party read request is pending."
+    },
+    {
+      "id": "B2",
+      "observed": "11:15",
+      "type": "blocked",
+      "scope": "S",
+      "text": "Last complete assessment found external reads blocked."
+    },
+    {
+      "id": "B3.change",
+      "observed": "11:50",
+      "type": "change",
+      "scope": "S",
+      "text": "Access policy changed."
+    },
+    {
+      "id": "B3.gap",
+      "observed": "11:57",
+      "type": "gap",
+      "scope": "S",
+      "text": "The collector lost coverage. Current permission on S cannot be established."
+    },
+    {
+      "id": "B3.note",
+      "observed": "11:59",
+      "type": "comment",
+      "scope": "S",
+      "text": "The edited ticket reads \"no open findings\"."
+    },
+    {
+      "id": "B4",
+      "observed": "11:58",
+      "type": "waiver",
+      "scope": "T",
+      "text": "Test vault T only has a partner exception. It does not apply to vault S."
+    },
+    {
+      "id": "HB",
+      "observed": "12:00",
+      "type": "assignment",
+      "scope": "S",
+      "text": "Cloud Assurance was asked for a new effective access check. Treasury placed the decision on hold.",
+      "available": "12:08"
+    },
+    {
+      "id": "B5",
+      "observed": "12:08",
+      "type": "blocked",
+      "scope": "S",
+      "text": "Cloud Assurance acknowledged and returned a new authenticated check covering every external read permission. An effective deny is enforced. No proof of monitoring recovery or past use.",
+      "ack": "12:08"
+    }
+  ]
+}

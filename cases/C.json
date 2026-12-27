@@ -1,0 +1,91 @@
+{
+  "id": "C",
+  "title": "Payroll, settlement and cards",
+  "cutoffs": [
+    "13:00",
+    "13:06"
+  ],
+  "assets": [
+    {
+      "subject": "X",
+      "kind": "cloud",
+      "job": "X",
+      "owner": "Storage Operations",
+      "investigator": "Cloud Assurance"
+    },
+    {
+      "subject": "Y",
+      "kind": "software",
+      "job": "Y",
+      "owner": "Settlement Engineering",
+      "due": "13:20"
+    },
+    {
+      "subject": "Z",
+      "kind": "software",
+      "job": "Z",
+      "owner": "Cards Engineering",
+      "due": "13:40"
+    }
+  ],
+  "records": [
+    {
+      "id": "C1",
+      "observed": "12:55",
+      "type": "inventory",
+      "scope": "X Y Z",
+      "text": "Payroll export X contains sensitive information. Y and Z are separate live critical services."
+    },
+    {
+      "id": "C2",
+      "observed": "12:57",
+      "type": "permitted",
+      "scope": "X",
+      "text": "Effective unauthorized external read permission confirmed on sensitive payroll export X. The source says medium. Actual reads are unknown."
+    },
+    {
+      "id": "C3",
+      "observed": "12:56",
+      "type": "affected",
+      "scope": "Y Z",
+      "text": "A verified vulnerability applies to the current shared component on both services. Each deployment has a separate change authority."
+    },
+    {
+      "id": "C4",
+      "observed": "12:58",
+      "type": "duplicate",
+      "scope": "Y",
+      "text": "Imported copy of C3. A new platform release is planned tomorrow."
+    },
+    {
+      "id": "C5",
+      "observed": "12:59",
+      "type": "waiver",
+      "scope": "Z",
+      "text": "Prior exception expired at 12:50. The mirror says accepted. Renewal is pending.",
+      "end": "12:50"
+    },
+    {
+      "id": "HC",
+      "observed": "13:00",
+      "type": "assignment",
+      "scope": "X Y",
+      "text": "Both slots are assigned and awaiting acknowledgment. Cards has been notified of overflow.",
+      "available": "13:06"
+    },
+    {
+      "id": "C6",
+      "observed": "13:06",
+      "type": "waiver",
+      "scope": "Z",
+      "text": "Both authorities signed a temporary exception for Z. The underlying vulnerability remains. Capacity request stood down. Cards accepted the review duty.",
+      "start": "13:05",
+      "end": "13:25",
+      "approvals": [
+        "risk",
+        "exposure"
+      ],
+      "conditions": true
+    }
+  ]
+}
