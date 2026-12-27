@@ -21,11 +21,11 @@ At **12:08**, Cloud Assurance supplied a fresh check proving external reads were
 | **C · Payroll, settlement and cards, 13:00** | Prioritize payroll X, then settlement Y | Same | Escalate cards Z for capacity. Keep its owner and deadline. |
 | **C · 13:06** | Continue X and Y. Defer Z. | Same | Apply the signed exception to Z only, until 13:25. |
 
-**11 of 12 technical classifications agreed.** The 12 observations include repeated subjects and a group of three unchanged nodes. They are not independent trials. The first wave selected **3 of 4** urgent actions and **3 of 3** policy-required choices. One urgent action remained in tracked overflow.
+**11 of 12 technical classifications agreed.** One observation can cover a cohort, such as the three unchanged card nodes. A [second CPU run](reports/repeat.json) reproduced all 12 labels. These examples share subjects and are not independent trials. The first wave selected **3 of 4** urgent actions and **3 of 3** policy-required choices. One urgent action remained in tracked overflow.
 
 The final columns agree by design. A conflicting model label cannot replace a verified fact. Compare the **raw** column to see what AI contributed. This run showed one extra verification request and no improvement in selection. It did not measure analyst productivity.
 
-[Inference run](https://github.com/Pavankumarhaveli/exposure-triage-benchmark/actions/runs/52097585808) · [Recorded labels](reports/trace.json) · [Replay run](https://github.com/Pavankumarhaveli/exposure-triage-benchmark/actions/runs/52098432144) · [Method and limitations](docs/method.md)
+[First inference run](https://github.com/Pavankumarhaveli/exposure-triage-benchmark/actions/runs/52097585808) · [Recorded labels](reports/trace.json) · [Repeat run](https://github.com/Pavankumarhaveli/exposure-triage-benchmark/actions/runs/52098432130) · [Replay run](https://github.com/Pavankumarhaveli/exposure-triage-benchmark/actions/runs/52098432144) · [Method and limitations](docs/method.md)
 
 ## Run on GitHub
 

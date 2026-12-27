@@ -19,6 +19,10 @@ The [original CPU run](https://github.com/Pavankumarhaveli/exposure-triage-bench
 
 The [model snapshot](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306) is pinned. Runtime dependencies are versioned directly. The install is not a complete transitive dependency lock. A workflow infrastructure failure must be recorded as unavailable. Do not replace a failed live run with replay and label it live.
 
+## Repeat run
+
+A [second fresh inference job](https://github.com/Pavankumarhaveli/exposure-triage-benchmark/actions/runs/52098432130) used the same 12 input fingerprints and model revision. All labels agreed with the first run, including the unknown at 12:08. The relative weights can differ between CPU runners. Compare the [first trace](../reports/trace.json) and [second trace](../reports/repeat.json). This is a repeatability check on the same examples, with no new evaluation population.
+
 ## Why there are twelve classifications
 
 Case A evaluates one cohort of three live nodes and one standby at each cutoff. B evaluates one vault twice. C evaluates three separately owned subjects twice. That makes 4 + 2 + 6 = 12. Repeated records are correlated. The 11 agreements do not imply 91.7% production accuracy. The final policy choices match by construction because conflicts are held back.
