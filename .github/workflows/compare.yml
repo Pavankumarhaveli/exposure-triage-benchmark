@@ -22,7 +22,9 @@ jobs:
       - name: Exercise policy contracts
         run: python -m unittest discover -s tests -v
       - name: Compare all six checkpoints
-        run: python -m triage.report --strict
+        run: |
+          python -m triage.report --strict
+          git diff --exit-code -- reports/comparison.md
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: triage-comparison
