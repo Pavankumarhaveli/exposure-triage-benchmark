@@ -9,6 +9,7 @@ from pathlib import Path
 from .data import ROOT, load_cases, units
 from .model import MODEL, REVISION
 from .policy import assess, plan
+from .score import first_wave
 
 LABEL = {"act": "Urgent", "verify": "Request proof", "hold": "Await approval",
          "propose": "Propose reduction", "defer": "Timed deferral", "accepted": "Accepted"}
@@ -37,14 +38,17 @@ def summary(entry, field):
         return "Unavailable"
     parts = []
     for job in result["work"]:
-        name = "Verify " + job["id"][7:] if job["id"].startswith("verify-") else job["id"]
-        parts.append(f'{STATES[job["state"]]} {name}')
+        subjects = ", ".join(job["subjects"])
+        if job["id"].startswith("verify-"):
+            parts.append(f"Request proof for {subjects}")
+        else:
+            parts.append(f'{STATES[job["state"]]} {subjects}')
     column = {"rules": "rule", "suggested": "proposal", "assisted": "decision"}[field]
     for row in entry["rows"]:
         choice = row[column]
         if choice in ("act", "verify"):
             continue
-        name = row["subject"]
+        name = ", ".join(row["subject"].split())
         suffix = " until " + row["until"] if choice == "defer" else ""
         parts.append(f'{LABEL[choice]} for {name}{suffix}')
     return "<br>".join(parts)
@@ -76,6 +80,19 @@ def markdown(items, trace):
         lines.append(f'| {it["case"]} · {it["time"]} | {summary(it, "rules")} | '
                      f'{summary(it, "suggested")} | {summary(it, "assisted")} | '
                      f'{a["urgent"]} / {a["new"]} / {a["slots"]} |')
+    lines += ["", "## First wave only", "",
+              "| Path | Urgent work selected | Required choices | X before Y | Z tracked in overflow |",
+              "| --- | --- | --- | --- | --- |"]
+    for field, heading in [("rules", "Rules"), ("suggested", "AI proposal"),
+                           ("assisted", "Assisted after checks")]:
+        scores = first_wave(items, field)
+        if scores is None:
+            lines.append(f"| {heading} | Unavailable | n/a | n/a | n/a |")
+        else:
+            rank = "Yes" if scores["rank"] else "No"
+            overflow = "Yes" if scores["overflow"] else "No"
+            lines.append(f'| {heading} | {scores["coverage"]}/4 | {scores["required"]}/3 | '
+                         f'{rank} | {overflow} |')
     lines += ["", "## Evidence checks", "",
               "| Time | Subjects | Observation IDs | Direct evidence | Model | Result |",
               "| --- | --- | --- | --- | --- | --- |"]
@@ -85,11 +102,11 @@ def markdown(items, trace):
             lines.append(f'| {it["time"]} | {r["subject"]} | {citation} | '
                          f'{r["rules_fact"]} | {r["model_fact"]} | {r["check"]} |')
     lines += ["", "## Handoffs", "",
-              "| Time | Rank | Action | Executor | State | Acknowledgment from | Due |",
+              "| Time | Rank | Action | Executor | State | Expected reply from | Reply by |",
               "| --- | --- | --- | --- | --- | --- | --- |"]
     for it in items:
         for j in it["assisted"]["work"]:
-            lines.append(f'| {it["time"]} | {j["rank"]} | {j["id"]} | {j["executor"]} | '
+            lines.append(f'| {it["time"]} | {j["rank"]} | {", ".join(j["subjects"])} | {j["executor"]} | '
                          f'{j["state"]} | {j["ack_from"]} | {j["ack_by"]} |')
     lines += ["", "All cases are fictional. These are proposals, with no messages sent or access granted. "
               "An agreement over repeated subjects does not measure human accuracy or time saved.", ""]
@@ -108,7 +125,9 @@ def main():
     output.mkdir(exist_ok=True)
     (output / "comparison.md").write_text(report)
     (output / "decisions.json").write_text(json.dumps(items, indent=2) + "\n")
-    print(report)
+    print("REPORT_START")
+    print(report, end="")
+    print("REPORT_END")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
             stream.write(report)

@@ -36,9 +36,14 @@ jobs:
           python -m pip install --only-binary=:all: -r requirements-ai.txt
       - name: Read synthetic evidence
         run: python -m triage.infer
+      - name: Compare fresh results with the policy
+        run: python -m triage.report --trace reports/live.json --strict
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: evidence-trace
-          path: reports/live.json
+          path: |
+            reports/live.json
+            reports/comparison.md
+            reports/decisions.json
           if-no-files-found: error
           retention-days: 14
